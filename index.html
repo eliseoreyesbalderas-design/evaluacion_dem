@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Evaluación - Diseño de Estructuras Metálicas</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.3/html2pdf.bundle.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --secondary: #64748b;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --text-primary: #0f172a;
+      --text-secondary: #64748b;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+      --radius: 12px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg-main);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1rem;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 2rem 1rem;
+      border-radius: var(--radius);
+      margin-bottom: 2rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .header h1 {
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .header p {
+      opacity: 0.9;
+      font-size: clamp(0.875rem, 2vw, 1rem);
+    }
+
+    /* Cards */
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .card-title::before {
+      content: '';
+      width: 4px;
+      height: 1.5rem;
+      background: var(--primary);
+      border-radius: 2px;
+    }
+
+    /* Form Elements */
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text-primary);
+      font-size: 0.925rem;
+    }
+
+    input[type="text"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.2s;
+      background: white;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+      line-height: 1.6;
+    }
+
+    /* Grid */
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    /* Checkbox */
+    .checkbox-group {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      padding: 0.75rem;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: white;
+    }
+
+    .checkbox-label:hover {
+      border-color: var(--primary);
+      background: rgba(37, 99, 235, 0.02);
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      width: 1.25rem;
+      height: 1.25rem;
+      margin-right: 0.75rem;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+
+    .checkbox-label.checked {
+      border-color: var(--primary);
+      background: rgba(37, 99, 235, 0.05);
+    }
+
+    /* Slider */
+    .slider-container {
+      padding: 1rem;
+      background: rgba(37, 99, 235, 0.05);
+      border-radius: 8px;
+      border: 2px solid var(--border);
+    }
+
+    .slider-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .slider-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background: var(--border);
+      outline: none;
+      -webkit-appearance: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: all 0.2s;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 0 8px rgba(37, 99, 235, 0.1);
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary);
+      cursor: pointer;
+      border: none;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Results Panel */
+    .results-panel {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 2rem;
+      border-radius: var(--radius);
+      text-align: center;
+    }
+
+    .results-header {
+      font-size: 0.875rem;
+      opacity: 0.9;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .results-name {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.25rem;
+    }
+
+    .results-grade {
+      opacity: 0.8;
+      margin-bottom: 2rem;
+    }
+
+    .final-score {
+      font-size: 4rem;
+      font-weight: 800;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .final-score-label {
+      font-size: 1rem;
+      opacity: 0.9;
+      margin-bottom: 2rem;
+    }
+
+    .breakdown {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .breakdown-item {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      padding: 1rem;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .breakdown-label {
+      font-size: 0.925rem;
+    }
+
+    .breakdown-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      margin-top: 1rem;
+    }
+
+    .status-badge.complete {
+      background: var(--success);
+      color: white;
+    }
+
+    .status-badge.incomplete {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: grid;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (min-width: 640px) {
+      .btn-group {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    button {
+      padding: 1rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .btn-secondary {
+      background: var(--bg-main);
+      color: var(--text-primary);
+      border: 2px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: white;
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Weights Display */
+    .weights-display {
+      display: grid;
+      gap: 1rem;
+      padding: 1rem;
+      background: rgba(37, 99, 235, 0.05);
+      border-radius: 8px;
+      border: 2px dashed var(--border);
+    }
+
+    .weight-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5rem;
+    }
+
+    .weight-label {
+      font-size: 0.925rem;
+      color: var(--text-secondary);
+    }
+
+    .weight-value {
+      font-weight: 700;
+      font-size: 1.125rem;
+      color: var(--primary);
+    }
+
+    /* Responsive Layout */
+    @media (min-width: 1024px) {
+      .main-grid {
+        display: grid;
+        grid-template-columns: 1fr 400px;
+        gap: 1.5rem;
+        align-items: start;
+      }
+
+      .results-sticky {
+        position: sticky;
+        top: 1rem;
+      }
+    }
+
+    /* Animation */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      animation: fadeIn 0.3s ease-out;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>📊 Sistema de Evaluación</h1>
+      <p>Diseño de Estructuras Metálicas • Prof. Eliseo Reyes Balderas</p>
+    </div>
+
+    <div class="main-grid">
+      <!-- Formulario -->
+      <div class="form-section">
+        <div class="card">
+          <div class="card-title">Información del Alumno</div>
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label>Nombre completo</label>
+              <input id="alumno" type="text" placeholder="Ej. María Pérez González" />
+            </div>
+            <div class="form-group">
+              <label>Grado</label>
+              <select id="grado">
+                <option value="1">1°</option>
+                <option value="2">2°</option>
+                <option value="3">3°</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label>Grupo</label>
+              <input id="grupo" type="text" placeholder="Ej. 2°F" />
+            </div>
+            <div class="form-group">
+              <label>Materia</label>
+              <input id="materia" type="text" value="Diseño de estructuras metálicas" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Equipo de Protección Personal</div>
+          <div class="checkbox-group" id="ppe-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Cuaderno de Trabajo</div>
+          <label class="checkbox-label" id="cuaderno-label">
+            <input id="cuaderno" type="checkbox" />
+            <span>El alumno presentó cuaderno de trabajo completo</span>
+          </label>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Avance del Proyecto</div>
+          <div class="slider-container">
+            <div class="slider-header">
+              <span>Porcentaje de entrega</span>
+              <span class="slider-value" id="projectValue">0%</span>
+            </div>
+            <input id="projectRange" type="range" min="0" max="100" value="0" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Observaciones del Profesor</div>
+          <div class="form-group">
+            <label>Comentarios y observaciones</label>
+            <textarea id="observaciones" rows="5" placeholder="Escriba aquí sus observaciones sobre el desempeño del alumno..."></textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Ponderaciones</div>
+          <div class="weights-display">
+            <div class="weight-item">
+              <span class="weight-label">Proyecto</span>
+              <span class="weight-value">60%</span>
+            </div>
+            <div class="weight-item">
+              <span class="weight-label">Equipo de protección</span>
+              <span class="weight-value">20%</span>
+            </div>
+            <div class="weight-item">
+              <span class="weight-label">Cuaderno</span>
+              <span class="weight-value">20%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel de Resultados -->
+      <div class="results-sticky">
+        <div class="results-panel">
+          <div class="results-header">Calificación Final</div>
+          <div class="results-name" id="pv-nombre">-</div>
+          <div class="results-grade" id="pv-grado">-</div>
+          
+          <div class="final-score" id="pv-final">0%</div>
+          <div class="final-score-label">Calificación Total</div>
+
+          <div class="breakdown">
+            <div class="breakdown-item">
+              <span class="breakdown-label">Proyecto (60%)</span>
+              <span class="breakdown-value" id="pv-proj">0%</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="breakdown-label">EPP (20%)</span>
+              <span class="breakdown-value" id="pv-ppe">0%</span>
+            </div>
+            <div class="breakdown-item">
+              <span class="breakdown-label">Cuaderno (20%)</span>
+              <span class="breakdown-value" id="pv-cua">0%</span>
+            </div>
+          </div>
+
+          <div class="status-badge" id="pv-status">Incompleto</div>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn-primary" id="btn-pdf">📄 Exportar PDF</button>
+          <button class="btn-secondary" id="btn-reset">🔄 Reiniciar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PPE_ITEMS = [
+      'Lentes de protección',
+      'Guantes de soldadura',
+      'Camisa de trabajo',
+      'Careta de soldar',
+      'Orejeras',
+      'Cinta métrica',
+      'Marcador de metal',
+      'Equipo de protección (genérico)'
+    ];
+
+    const W_PROJECT = 0.60;
+    const W_PPE = 0.20;
+    const W_CUADERNO = 0.20;
+    const UMBRAL_PROYECTO_CUMPLE = 70;
+
+    // Inicializar PPE list
+    const ppeList = document.getElementById('ppe-list');
+    PPE_ITEMS.forEach((txt, i) => {
+      const id = 'ppe-' + i;
+      const label = document.createElement('label');
+      label.className = 'checkbox-label';
+      label.innerHTML = `<input type="checkbox" id="${id}" data-index="${i}" /><span>${txt}</span>`;
+      ppeList.appendChild(label);
+    });
+
+    // Elementos
+    const alumnoEl = document.getElementById('alumno');
+    const gradoEl = document.getElementById('grado');
+    const grupoEl = document.getElementById('grupo');
+    const cuadernoEl = document.getElementById('cuaderno');
+    const cuadernoLabel = document.getElementById('cuaderno-label');
+    const projectRange = document.getElementById('projectRange');
+    const projectValue = document.getElementById('projectValue');
+    const observacionesEl = document.getElementById('observaciones');
+    const pvNombre = document.getElementById('pv-nombre');
+    const pvGrado = document.getElementById('pv-grado');
+    const pvProj = document.getElementById('pv-proj');
+    const pvPpe = document.getElementById('pv-ppe');
+    const pvCua = document.getElementById('pv-cua');
+    const pvFinal = document.getElementById('pv-final');
+    const pvStatus = document.getElementById('pv-status');
+
+    // Actualizar slider visual
+    projectRange.addEventListener('input', () => {
+      projectValue.textContent = projectRange.value + '%';
+      calcularYMostrar();
+    });
+
+    // Calcular en tiempo real
+    function calcularYMostrar() {
+      const nombre = alumnoEl.value.trim() || 'Sin nombre';
+      const grado = gradoEl.value;
+      const grupo = grupoEl.value.trim() || '-';
+      const projectPercent = Number(projectRange.value);
+
+      const checkboxes = Array.from(document.querySelectorAll('#ppe-list input[type=checkbox]'));
+      const checkedCount = checkboxes.filter(c => c.checked).length;
+      const totalPPE = checkboxes.length;
+
+      const projectWeighted = projectPercent * W_PROJECT;
+      const ppePercentRaw = totalPPE === 0 ? 0 : (checkedCount / totalPPE) * 100;
+      const ppeWeighted = ppePercentRaw * W_PPE;
+      const cuadernoWeighted = (cuadernoEl.checked ? 100 : 0) * W_CUADERNO;
+      const finalScore = projectWeighted + ppeWeighted + cuadernoWeighted;
+      const finalScoreRounded = Math.round(finalScore * 100) / 100;
+
+      const cumpleTodo = (checkedCount === totalPPE) && cuadernoEl.checked && (projectPercent >= UMBRAL_PROYECTO_CUMPLE);
+
+      pvNombre.textContent = nombre;
+      pvGrado.textContent = `${grado}° • Grupo ${grupo}`;
+      pvProj.textContent = Math.round(projectWeighted * 100) / 100 + '%';
+      pvPpe.textContent = Math.round(ppeWeighted * 100) / 100 + '%';
+      pvCua.textContent = Math.round(cuadernoWeighted * 100) / 100 + '%';
+      pvFinal.textContent = finalScoreRounded + '%';
+      
+      pvStatus.textContent = cumpleTodo ? '✓ Requisitos completos' : '⚠ Incompleto';
+      pvStatus.className = 'status-badge ' + (cumpleTodo ? 'complete' : 'incomplete');
+
+      return { nombre, grado, grupo, projectPercent, projectWeighted, checkedCount, totalPPE, ppePercentRaw, ppeWeighted, cuaderno: cuadernoEl.checked, cuadernoWeighted, finalScore: finalScoreRounded, cumpleTodo };
+    }
+
+    // Listeners para cálculo en tiempo real
+    alumnoEl.addEventListener('input', calcularYMostrar);
+    gradoEl.addEventListener('change', calcularYMostrar);
+    grupoEl.addEventListener('input', calcularYMostrar);
+    cuadernoEl.addEventListener('change', () => {
+      cuadernoLabel.classList.toggle('checked', cuadernoEl.checked);
+      calcularYMostrar();
+    });
+
+    // Checkboxes de PPE
+    document.querySelectorAll('#ppe-list input[type=checkbox]').forEach(checkbox => {
+      checkbox.addEventListener('change', function() {
+        this.closest('.checkbox-label').classList.toggle('checked', this.checked);
+        calcularYMostrar();
+      });
+    });
+
+    // Botón reset
+    document.getElementById('btn-reset').addEventListener('click', () => {
+      alumnoEl.value = '';
+      gradoEl.value = '1';
+      grupoEl.value = '';
+      cuadernoEl.checked = false;
+      cuadernoLabel.classList.remove('checked');
+      projectRange.value = 0;
+      projectValue.textContent = '0%';
+      observacionesEl.value = '';
+      
+      document.querySelectorAll('#ppe-list input[type=checkbox]').forEach(cb => {
+        cb.checked = false;
+        cb.closest('.checkbox-label').classList.remove('checked');
+      });
+      
+      calcularYMostrar();
+    });
+
+    // Exportar PDF
+    document.getElementById('btn-pdf').addEventListener('click', () => {
+      const data = calcularYMostrar();
+      const observaciones = observacionesEl.value.trim();
+      
+      const reportEl = document.createElement('div');
+      reportEl.style.padding = '24px';
+      reportEl.style.fontFamily = 'Arial, Helvetica, sans-serif';
+      reportEl.innerHTML = `
+        <div style="text-align:center;margin-bottom:24px;border-bottom:3px solid #2563eb;padding-bottom:16px">
+          <h2 style="color:#2563eb;margin-bottom:8px">Informe de Evaluación</h2>
+          <div style="color:#64748b">Diseño de Estructuras Metálicas</div>
+          <div style="color:#64748b">Prof. Eliseo Reyes Balderas</div>
+        </div>
+        
+        <div style="margin-bottom:24px">
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e2e8f0">
+            <strong>Alumno:</strong><span>${data.nombre}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e2e8f0">
+            <strong>Grado/Grupo:</strong><span>${data.grado}° / ${data.grupo}</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e2e8f0">
+            <strong>Fecha:</strong><span>${new Date().toLocaleDateString('es-MX', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+          </div>
+        </div>
+
+        <h3 style="color:#2563eb;margin-bottom:12px">Detalle de Evaluación</h3>
+        <div style="margin-bottom:24px">
+          <div style="display:flex;justify-content:space-between;padding:8px;background:#f8fafc">
+            <span>Proyecto (60%)</span><strong>${data.projectPercent}% → ${data.projectWeighted.toFixed(2)}%</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px">
+            <span>Equipo de protección (20%)</span><strong>${Math.round(data.ppePercentRaw)}% → ${data.ppeWeighted.toFixed(2)}%</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px;background:#f8fafc">
+            <span>Cuaderno (20%)</span><strong>${data.cuaderno ? 'Presente' : 'No presente'} → ${data.cuadernoWeighted.toFixed(2)}%</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:12px;background:#2563eb;color:white;margin-top:8px;border-radius:8px">
+            <strong>Calificación Final</strong><strong style="font-size:20px">${data.finalScore}%</strong>
+          </div>
+        </div>
+
+        <div style="margin-top:24px;padding:12px;background:${data.cumpleTodo ? '#d1fae5' : '#fee2e2'};border-radius:8px">
+          <strong>Requisitos completos:</strong> ${data.cumpleTodo ? '✓ Sí' : '✗ No'}
+        </div>
+
+        ${observaciones ? `
+        <div style="margin-top:24px">
+          <h3 style="color:#2563eb;margin-bottom:8px">Observaciones del Profesor</h3>
+          <div style="padding:12px;background:#f8fafc;border-left:4px solid #2563eb;border-radius:4px;line-height:1.6">
+            ${observaciones.replace(/\n/g, '<br>')}
+          </div>
+        </div>
+        ` : ''}
+
+        <div style="margin-top:48px">
+          ${!observaciones ? `
+          <div style="margin-bottom:24px">
+            <strong>Comentarios del profesor:</strong>
+            <div style="border-bottom:1px solid #000;margin-top:8px;padding-bottom:48px"></div>
+          </div>
+          ` : ''}
+          <div style="margin-top:48px">
+            <strong>Firma del profesor:</strong>
+            <div style="border-bottom:1px solid #000;margin-top:8px;width:300px"></div>
+          </div>
+        </div>
+      `;
+
+      const opt = {
+        margin: 15,
+        filename: `${data.nombre.replace(/\s+/g, '_')}_evaluacion.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2 },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      html2pdf().set(opt).from(reportEl).save();
+    });
+
+    // Inicializar
+    calcularYMostrar();
+  </script>
+</body>
+</html>
